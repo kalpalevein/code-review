@@ -1,9 +1,21 @@
+const path = require("path");
 const express = require("express");
+
+// Load variables from the .env file in the repo root (Node 20.12+)
+try {
+  process.loadEnvFile(path.join(__dirname, "..", ".env"));
+} catch {
+  // No .env file: fall back to real environment variables
+}
+
+const API_KEY = process.env.API_KEY;
+if (!API_KEY) {
+  console.error("API_KEY is not set. Add it to the .env file.");
+  process.exit(1);
+}
 
 const app = express();
 app.use(express.json());
-
-const API_KEY = "sk-test-FAKE-1234567890abcdef1234567890abcdef";
 
 const users = [
   { id: 1, name: "Alice", password: "alice123" },
